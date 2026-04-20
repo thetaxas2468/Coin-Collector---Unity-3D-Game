@@ -1,0 +1,71 @@
+# =========================
+# Unity generated folders
+# =========================
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# Memory Captures
+MemoryCaptures/
+
+# Unity3D generated meta files
+*.pidb
+*.unityproj
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb.meta
+
+# MonoDevelop / Rider
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+
+# Rider
+.idea/
+*.sln.iml
+
+# Visual Studio
+.vs/
+.vscode/
+
+# Build results
+*.apk
+*.aab
+*.exe
+*.app
+*.dll
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# Crash reports
+sysinfo.txt
+
+# =========================
+# Unity Addressables / cache
+# =========================
+[Bb]uild/[Aa]ssetsCache/
+
+# =========================
+# JetBrains Rider cache
+# =========================
+*.DotSettings.user
+
+# =========================
+# User-specific settings
+# =========================
+*.log
