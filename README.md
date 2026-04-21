@@ -1,74 +1,58 @@
-# 🎮 Coin Collector - Unity 3D Game
-
+🎮 Coin Collector - Unity 3D Game
 A simple 3D Unity game where the player controls a character that can move, run, jump, and collect coins scattered around the map.
 
 The project focuses on smooth character movement, animation blending, and basic game mechanics using Unity's Input System and physics.
 
----
+🚀 Features
+🎮 Smooth character movement (walk & run)  
+🦘 Jump system with physics-based control  
+🪙 Coin collection system  
+🎥 Third-person camera follow  
+🎭 Animation integration (idle, run, jump)  
+🎯 Unity Input System support  
 
-## 🚀 Features
+🧩 Required Asset
+This project uses Unity’s Terrain Demo environment for the map.
 
-- 🎮 Smooth character movement (walk & run)
-- 🦘 Jump system with physics-based control
-- 🪙 Coin collection system
-- 🎥 Third-person camera follow
-- 🎭 Animation integration (idle, run, jump)
-- 🎯 Unity Input System support
+You must import the following asset package for the scene to work properly:
 
----
+👉 Terrain Demo Scene URP (Unity Asset / Package)
 
-## 🕹️ Controls
+After importing, ensure the scene:
+Assets/TerrainDemoScene_URP
 
-| Action | Key |
-|--------|-----|
-| Move | WASD |
-| Run | Shift |
-| Jump | Space |
+is included in your project.
 
----
+🕹️ Controls
+Action | Key
+------|-----
+Move | WASD  
+Run | Shift  
+Jump | Space  
 
-## 🛠️ Technologies Used
+🛠️ Technologies Used
+Unity Engine  
+C#  
+Unity Input System  
+Rigidbody Physics  
+Animator Controller  
+URP (Universal Render Pipeline)  
 
-- Unity Engine
-- C#
-- Unity Input System
-- Rigidbody Physics
-- Animator Controller
+📦 How to Play
+Clone the repository  
+Open the project in Unity (recommended version: 2021+)  
+Import required Terrain Demo asset  
+Open the main scene  
+Press Play ▶️  
+Collect all coins in the scene  
 
----
-
-## 📦 How to Play
-
-1. Clone the repository
-2. Open the project in Unity (recommended version: 2021+)
-3. Open the main scene
-4. Press Play ▶️
-5. Collect all coins in the scene
-
----
-
-## 🎯 Game Goal
-
+🎯 Game Goal
 Move the character around the map, collect all coins, and explore the environment using smooth movement and animations.
 
----
 
-## 📸 Preview
-
-(Add screenshots or gameplay GIF here)
-
----
-
-## 📌 Future Improvements
-
-- Coin counter UI
-- Sound effects
-- Better jump physics (coyote time / jump buffer)
-- More levels
-- Enemies or obstacles
-
----
-
-## 📄 License
-
-This project is open source and free to use for learning purposes.
+📌 Future Improvements
+Coin counter UI  
+Sound effects  
+Better jump physics (coyote time / jump buffer)  
+More levels  
+Enemies or obstacles  
