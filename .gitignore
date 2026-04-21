@@ -69,3 +69,5 @@ sysinfo.txt
 # User-specific settings
 # =========================
 *.log
+
+Assets/TerrainDemoScene_URP/

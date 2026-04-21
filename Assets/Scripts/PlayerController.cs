@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("Jump")]
     public float jumpForce = 10f;
-    public float groundCheckDistance = 0.2f;
+    public float groundCheckDistance = 0.25f;
     public LayerMask groundLayer;
 
     private Rigidbody rb;
@@ -19,16 +19,25 @@ public class PlayerController : MonoBehaviour
     private Vector2 moveInput;
     private bool isRunning;
 
-    private float jumpBufferTime = 0.1f;
-    private float jumpBufferCounter;
+    private bool jumpPressed;
     private bool isJumping;
+
+    public float turnSpeed = 3f;
 
     private Animator anim;
     public Transform cameraTransform;
 
-    void Start()
+    void Awake()
     {
         rb = GetComponent<Rigidbody>();
+
+        rb.constraints =
+            RigidbodyConstraints.FreezeRotationX |
+            RigidbodyConstraints.FreezeRotationZ;
+    }
+
+    void Start()
+    {
         anim = GetComponent<Animator>();
         currentSpeed = walkSpeed;
     }
@@ -36,20 +45,18 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         UpdateAnimator();
-
-
     }
 
     void FixedUpdate()
     {
-        jumpBufferCounter -= Time.fixedDeltaTime;
         HandleRun();
         CheckGround();
         HandleMovement();
         HandleJump();
     }
 
-    // INPUT
+    // INPUT SYSTEM
+
     public void OnMove(InputAction.CallbackContext context)
     {
         moveInput = context.ReadValue<Vector2>();
@@ -62,38 +69,44 @@ public class PlayerController : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (context.performed)
-            jumpBufferCounter = jumpBufferTime;
+        // only true while button is pressed this frame
+        jumpPressed = context.performed;
     }
 
-    // MOVEMENT
     void HandleMovement()
     {
         Vector3 input = new Vector3(moveInput.x, 0f, moveInput.y);
 
-        // camera forward/right without vertical tilt
         Vector3 camForward = cameraTransform.forward;
-        Vector3 camRight = cameraTransform.right;
-
         camForward.y = 0f;
-        camRight.y = 0f;
-
         camForward.Normalize();
+
+        Vector3 camRight = cameraTransform.right;
+        camRight.y = 0f;
         camRight.Normalize();
 
         Vector3 moveDir = camForward * input.z + camRight * input.x;
 
-        Vector3 horizontal = moveDir * currentSpeed;
+        if (moveDir.magnitude > 1f)
+            moveDir.Normalize();
 
-        rb.linearVelocity = new Vector3(
-            horizontal.x,
-            rb.linearVelocity.y,
-            horizontal.z
-        );
+        Vector3 velocity = rb.linearVelocity;
+
+        velocity.x = moveDir.x * currentSpeed;
+        velocity.z = moveDir.z * currentSpeed;
+
+        rb.linearVelocity = velocity;
+
+        // rotate toward movement
         if (moveDir.magnitude > 0.1f)
         {
             Quaternion targetRotation = Quaternion.LookRotation(moveDir);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 1f * Time.deltaTime);
+
+            rb.MoveRotation(Quaternion.Slerp(
+                rb.rotation,
+                targetRotation,
+                turnSpeed * Time.fixedDeltaTime
+            ));
         }
     }
 
@@ -102,38 +115,42 @@ public class PlayerController : MonoBehaviour
         currentSpeed = isRunning ? runSpeed : walkSpeed;
     }
 
-    // JUMP
     void HandleJump()
     {
-        if (jumpBufferCounter > 0f && isGrounded)
+        // ONLY jump if grounded AND button pressed
+        if (jumpPressed && isGrounded)
         {
-            anim.SetTrigger("Jump");
             isJumping = true;
-            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
 
-            jumpBufferCounter = 0f;
+            // reset vertical velocity
+            Vector3 vel = rb.linearVelocity;
+            vel.y = 0f;
+            rb.linearVelocity = vel;
+
+            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
         }
+
+        // reset input after processing (important)
+        jumpPressed = false;
     }
 
-    // GROUND
     void CheckGround()
     {
-        bool wasGrounded = isGrounded;
+        Vector3 origin = transform.position + Vector3.down * 0.9f;
+
         isGrounded = Physics.CheckSphere(
-            transform.position,
+            origin,
             groundCheckDistance,
             groundLayer
         );
-        if (!wasGrounded && isGrounded)
-        {
+
+        if (isGrounded)
             isJumping = false;
-        }
     }
 
-    // ANIMATION
     void UpdateAnimator()
     {
-        if (anim == null) return;
+        if (!anim) return;
 
         anim.SetFloat("Speed", moveInput.magnitude * currentSpeed);
         anim.SetBool("IsRunning", isRunning);
